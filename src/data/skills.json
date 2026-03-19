@@ -1,0 +1,12 @@
+[
+  { "name": "Java",        "level": 90, "category": "language" },
+  { "name": "Python",      "level": 85, "category": "language" },
+  { "name": "C/C++",       "level": 80, "category": "language" },
+  { "name": "HTML/CSS",    "level": 92, "category": "frontend" },
+  { "name": "JavaScript",  "level": 78, "category": "frontend" },
+  { "name": "React",       "level": 70, "category": "frontend" },
+  { "name": "MySQL",       "level": 82, "category": "database" },
+  { "name": "Git",         "level": 85, "category": "tool" },
+  { "name": "VS Code",     "level": 90, "category": "tool" },
+  { "name": "Figma",       "level": 65, "category": "tool" }
+]

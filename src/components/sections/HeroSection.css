@@ -1,0 +1,184 @@
+/* ═══════════════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ── Content Grid ── */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-2xl);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-xl);
+  pointer-events: none;
+}
+
+/* Only interactive elements capture mouse */
+.hero__cta-group,
+.hero__cta-group a,
+.hero__cta-group button {
+  pointer-events: auto;
+}
+
+/* ── Text Column ── */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid var(--border-glow);
+  color: var(--neon-cyan);
+  margin-bottom: var(--space-lg);
+  width: fit-content;
+}
+
+.hero__title {
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  margin-bottom: var(--space-sm);
+  line-height: 1.1;
+}
+
+/* ── Typing animation line ── */
+.hero__role-line {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+  min-height: 2em;
+}
+
+.hero__typing {
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.hero__cursor {
+  color: var(--neon-cyan);
+  animation: cursor-blink 0.6s step-end infinite;
+  font-weight: 200;
+  margin-left: 2px;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+.hero__subtitle {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: var(--text-secondary);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: var(--space-xl);
+}
+.hero__subtitle strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.hero__cta-group {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+/* ── Profile Picture ── */
+.hero__visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__profile-wrapper {
+  position: relative;
+  width: clamp(260px, 22vw, 340px);
+  height: clamp(260px, 22vw, 340px);
+}
+
+.hero__profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  border: 3px solid rgba(0, 229, 255, 0.25);
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.12);
+}
+
+/* Animated cyan ring */
+.hero__profile-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--neon-cyan);
+  border-right-color: rgba(0, 229, 255, 0.3);
+  animation: profile-spin 6s linear infinite;
+  z-index: 1;
+}
+
+/* Soft glow behind photo */
+.hero__profile-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 229, 255, 0.12) 0%,
+    transparent 70%
+  );
+  z-index: 0;
+  animation: glow-pulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes profile-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow-pulse {
+  from { opacity: 0.6; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .hero__content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 120px;
+  }
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero__subtitle {
+    max-width: 100%;
+  }
+  .hero__cta-group {
+    justify-content: center;
+  }
+  .hero__visual {
+    order: -1;
+  }
+  .hero__profile-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+}

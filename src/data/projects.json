@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Fitness Management System",
+    "description": "Full-stack desktop application for managing clients and gym operations using Java, MySQL & JDBC.",
+    "tags": ["Java", "MySQL", "JDBC", "Swing"],
+    "image": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=340&fit=crop&q=80",
+    "github": "https://github.com/yourusername/fitness-management",
+    "accent": "#00e5ff"
+  },
+  {
+    "id": 2,
+    "title": "Chess AI Engine",
+    "description": "AI-powered chess engine built in Python with Pygame, featuring smart move evaluation and strategy.",
+    "tags": ["Python", "Pygame", "AI", "Algorithms"],
+    "image": "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=600&h=340&fit=crop&q=80",
+    "github": "https://github.com/yourusername/chess-engine",
+    "accent": "#a855f7"
+  },
+  {
+    "id": 3,
+    "title": "Password Generator",
+    "description": "Customizable secure password generator with strength analysis and clipboard integration.",
+    "tags": ["Python", "Security", "CLI"],
+    "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=340&fit=crop&q=80",
+    "github": "https://github.com/yourusername/password-generator",
+    "accent": "#f43f8a"
+  },
+  {
+    "id": 4,
+    "title": "Portfolio Website",
+    "description": "Personal portfolio built with HTML, CSS & JavaScript showcasing projects and skills.",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=340&fit=crop&q=80",
+    "github": "https://github.com/yourusername/portfolio",
+    "accent": "#00e5ff"
+  }
+]

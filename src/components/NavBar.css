@@ -1,0 +1,106 @@
+/* ═══════════════════════════════════════════════════
+   FLOATING BOTTOM NAVBAR — PILL BAR
+   ═══════════════════════════════════════════════════ */
+.navbar-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  animation: pill-entrance 0.6s 0.3s var(--ease-out-quart) both;
+}
+
+@keyframes pill-entrance {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.navbar-pill__inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 14, 22, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(0, 229, 255, 0.06);
+}
+
+/* ── Link ── */
+.navbar-pill__link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+  position: relative;
+  white-space: nowrap;
+}
+
+.navbar-pill__link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── Active state ── */
+.navbar-pill__link--active {
+  color: var(--neon-cyan);
+  background: rgba(0, 229, 255, 0.08);
+}
+.navbar-pill__link--active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+/* ── Icon ── */
+.navbar-pill__icon {
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity var(--duration-fast);
+}
+.navbar-pill__link--active .navbar-pill__icon,
+.navbar-pill__link:hover .navbar-pill__icon {
+  opacity: 1;
+}
+
+/* ── Label — hide on small screens ── */
+.navbar-pill__label {
+  display: inline;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .navbar-pill__label {
+    display: none;
+  }
+  .navbar-pill__link {
+    padding: 10px 12px;
+  }
+  .navbar-pill {
+    bottom: 16px;
+  }
+}
